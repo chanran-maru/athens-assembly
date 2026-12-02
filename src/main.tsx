@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 import { Culture, culturePaths, type CulturePath } from './culture'
+import { WarExhibition } from './components/wars/WarExhibition'
+import { warPaths, type WarPath } from './data/wars/timeline'
 import citizenPortrait from './role-citizen.webp'
 import womanPortrait from './role-woman.webp'
 import merchantPortrait from './role-merchant.webp'
@@ -44,15 +46,22 @@ function Temple() {
 
 const assemblyPath = '#assembly'
 
-function getRoute(): CulturePath | typeof assemblyPath {
+type Route = CulturePath | WarPath | typeof assemblyPath
+
+function isWarRoute(route: Route): route is WarPath {
+  return Object.values(warPaths).some(path => path === route)
+}
+
+function getRoute(): Route {
   const { hash } = window.location
-  return Object.values(culturePaths).find(path => path === hash) ?? assemblyPath
+  return [...Object.values(culturePaths), ...Object.values(warPaths)].find(path => path === hash) ?? assemblyPath
 }
 
 function App() {
   const [route, setRoute] = useState(getRoute)
   const previousRoute = useRef(route)
-  const showCulture = route !== assemblyPath
+  const showWars = isWarRoute(route)
+  const showCulture = route !== assemblyPath && !showWars
 
   useEffect(() => {
     function onHashChange() { setRoute(getRoute()) }
@@ -61,22 +70,27 @@ function App() {
   }, [])
 
   useLayoutEffect(() => {
-    const target = route !== assemblyPath ? 'culture-title'
+    const target = isWarRoute(route) ? 'war-title' : route !== assemblyPath ? 'culture-title'
       : previousRoute.current !== route || window.location.hash === assemblyPath ? 'assembly-title' : null
     previousRoute.current = route
-    if (target) document.getElementById(target)?.focus()
+    if (target) {
+      document.getElementById(target)?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    }
   }, [route])
 
   return <main>
     <header className="site-header">
       <strong><span aria-hidden="true">▥</span> 그리스 문명</strong>
       <nav aria-label="학습 주제" className="site-nav">
-        <a href={assemblyPath} aria-current={!showCulture ? 'page' : undefined}>아테네 민주정</a>
+        <a href={assemblyPath} aria-current={route === assemblyPath ? 'page' : undefined}>아테네 민주정</a>
         <a href={culturePaths.entrance} aria-current={showCulture ? 'page' : undefined}>고대 그리스 문화</a>
+        <a href={warPaths.timeline} aria-current={showWars ? 'page' : undefined}>전쟁과 동맹</a>
       </nav>
     </header>
-    <div hidden={showCulture}><Assembly/></div>
-    {route !== assemblyPath && <Culture key={route} route={route}/>}
+    <div hidden={route !== assemblyPath}><Assembly/></div>
+    {showCulture && <Culture key={route} route={route}/>}
+    {showWars && <WarExhibition route={route}/>}
   </main>
 }
 
@@ -114,6 +128,7 @@ function Assembly() {
       <div><p className="kicker">기원전 5세기 · 아테네</p><h1 id="assembly-title" tabIndex={-1}>나는 아테네에서<br/>투표할 수 있을까?</h1><p>민회에 안건이 올라왔습니다. 역할을 고르고<br className="wide"/> 민회 표결에 참여할 수 있는지 확인해 보세요.</p><small>역할 체험 퀴즈　·　약 1분</small></div>
       <Temple/>
     </section>
+    <a className="exhibit-link" href={warPaths.timeline}>전쟁과 동맹 전시 둘러보기 <span aria-hidden="true">→</span></a>
     <section className="panel">
       <p className="kicker" id="assembly-step">{compare ? '역할 비교' : !role ? '역할 선택' : showQuestion ? role.name : canVote ? '민회에 오른 안건' : vote ? '나의 역할 카드' : 'OX 퀴즈 결과'}</p>
       <h2 tabIndex={-1} ref={title} aria-describedby={showQuestion ? 'assembly-step' : undefined}>

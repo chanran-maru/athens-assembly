@@ -1,12 +1,13 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Architecture, Pottery, Sculpture } from './culture-art'
 import { literature, type Author } from './culture-data'
+import { warPaths } from './data/wars/timeline'
 import './culture.css'
 
 type Tab = { id: string; label: string; content: ReactNode }
 
-function ExhibitRoom({ tabs }: { tabs: readonly Tab[] }) {
-  const [active, setActive] = useState(0)
+function ExhibitRoom({ tabs, initialTab = 0 }: { tabs: readonly Tab[]; initialTab?: number }) {
+  const [active, setActive] = useState(initialTab)
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number
@@ -100,7 +101,11 @@ function Literature({ label, pages, intro, authors }: {
 
 const literatureTabs = [
   { id: 'epic', label: '서사시', content: <Literature label="서사시" {...literature.epic}/> },
-  { id: 'history', label: '역사', content: <Literature label="역사" {...literature.history}/> },
+  { id: 'history', label: '역사', content: <>
+    <Literature label="역사" {...literature.history}/>
+    <p><a className="exhibit-link" href={warPaths.persian}>헤로도토스가 기록한 페르시아 전쟁 보기 →</a></p>
+    <p><a className="exhibit-link" href={warPaths.peloponnesian}>투키디데스가 기록한 펠로폰네소스 전쟁 보기 →</a></p>
+  </> },
   { id: 'tragedy', label: '비극', content: <Literature label="비극" {...literature.tragedy}/> },
 ]
 
@@ -114,6 +119,7 @@ export const culturePaths = {
   entrance: '#culture',
   lobby: '#culture/lobby',
   literature: '#culture/literature',
+  history: '#culture/literature/history',
   art: '#culture/architecture',
 } as const
 
@@ -161,19 +167,24 @@ export function Culture({ route }: { route: CulturePath }) {
             <span>{rooms[culturePaths.art].description}</span>
             <span className="museum-door-arrow" aria-hidden="true">↗</span>
           </a>
+          <a className="museum-door museum-war-door" href={warPaths.timeline}>
+            <strong>전쟁과 동맹</strong>
+            <span>페르시아 전쟁부터 델로스 동맹과 아테네의 패배까지</span>
+            <span className="museum-door-arrow" aria-hidden="true">↗</span>
+          </a>
         </nav>
       </section>
     )
   }
 
-  const room = rooms[route]
+  const room = rooms[route === culturePaths.history ? culturePaths.literature : route]
   return (
     <>
       <div className="culture-hero">
         <a className="exhibit-link" href={culturePaths.lobby}><span aria-hidden="true">←</span> 로비로 돌아가기</a>
         <h1 id="culture-title" tabIndex={-1}>{room.heading}</h1>
       </div>
-      <ExhibitRoom tabs={room.tabs}/>
+      <ExhibitRoom tabs={room.tabs} initialTab={route === culturePaths.history ? 1 : 0}/>
       <footer>
         <strong>강의안 출처</strong>
         <div>2주차 그리스 문명2 「전쟁+문화」 PDF 21–43쪽<br/>파르테논 건축 사업 · 그리스 문명1 「폴리스·민주정」 PDF 28쪽</div>

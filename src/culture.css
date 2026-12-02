@@ -132,6 +132,13 @@
   background: linear-gradient(0deg, #23180ff5, #23180f10 95%), radial-gradient(ellipse at 50% 10%, #b28761, #44322b 65%);
 }
 
+.museum-door.museum-war-door {
+  grid-column: 1 / -1;
+  min-height: clamp(160px, 22vw, 240px);
+  border-radius: 42% 42% 2px 2px / 18% 18% 2px 2px;
+  background: linear-gradient(0deg, #172b26, #2c5248 75%, #3d695d);
+}
+
 .museum-door:hover {
   border-color: #f1c991;
 }
