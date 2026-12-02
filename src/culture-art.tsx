@@ -111,8 +111,8 @@ export function Pottery() {
 }
 
 const statues = [
-  { id: 'kouros', name: '크로이소스 쿠로스', period: '아르카이크기 · 청년상' },
-  { id: 'kore', name: '페플로스 코레', period: '아르카이크기 · 처녀상' },
+  { id: 'kouros', name: '크로이소스 쿠로스', period: '아르카익기 · 청년상' },
+  { id: 'kore', name: '페플로스 코레', period: '아르카익기 · 처녀상' },
   { id: 'kritios', name: '크리티오스 소년', period: '고전기 · 콘트라포스토' },
 ] as const
 
@@ -158,7 +158,7 @@ export function Sculpture() {
   return (
     <>
       <div className="exhibit-heading"><h3>조각상의 자세 비교</h3><span>PDF 43쪽</span></div>
-      <p>아르카이크기의 정면 자세와 고전기의 콘트라포스토를 나란히 관찰해 보세요.</p>
+      <p>아르카익기의 정면 자세와 고전기의 콘트라포스토를 나란히 관찰해 보세요.</p>
       <div className="statue-grid">
         {statues.map(statue => (
           <figure key={statue.id}>
