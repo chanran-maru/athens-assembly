@@ -1,0 +1,49 @@
+:root{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#312d26;background:#f7f3e8;line-height:1.65;word-break:keep-all;--clay:#963f28;--line:#c9beab}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid var(--clay)}main{width:min(1040px,90%);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center}header{padding:15px 0;border-bottom:1px solid var(--line);font-size:.88rem}header strong{font-family:serif;font-size:1.25rem}header strong span{color:var(--clay);padding-right:.35rem}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;padding:34px 0}.kicker{margin:0;color:var(--clay);font-size:.9rem;font-weight:700;letter-spacing:.08em}h1,h2,h3{font-family:Batang,"AppleMyungjo",serif;line-height:1.35}h1{font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.075em;margin:.15em 0 .22em}small,.note,footer{color:#645b4f}.hero p:not(.kicker){margin:10px 0}small{font-size:.86rem}
+.print{height:235px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 3px,#8e674910 3px 4px),#e8deca;border-radius:48% 48% 0 0;border-bottom:3px double #89634c}.sun{position:absolute;right:14%;top:12%;width:22%;aspect-ratio:1;border-radius:50%;background:#bd6243}.temple{position:absolute;width:78%;bottom:4%;left:8%;color:#644a39;transform:rotate(-3deg)}.roof{height:41px;background:repeating-linear-gradient(-28deg,#94785b 0 2px,#c4ad8d 2px 5px);clip-path:polygon(50% 0,100% 100%,0 100%)}.beam,.steps{height:14px;background:repeating-linear-gradient(0deg,#775d47 0 2px,#d1ba98 2px 5px);border:1px solid}.colonnade{display:flex;justify-content:space-around;height:89px;padding:0 4%}.colonnade i{width:9%;background:repeating-linear-gradient(90deg,#9a8061 0 2px,#d7c3a2 2px 5px);clip-path:polygon(0 0,100% 0,96% 8%,83% 11%,94% 100%,5% 100%,17% 11%,5% 8%)}.steps{margin:0 -4%;height:17px}
+.panel{background:#fffaf0;border:1px solid var(--line);border-top:4px solid var(--clay);padding:clamp(20px,3vw,36px)}h2{font-size:clamp(1.55rem,3vw,2.3rem);letter-spacing:-.045em;margin:8px 0}p{margin:.65em 0}.actions,.facts{display:flex;gap:12px;margin-top:18px}.actions button{min-width:125px}button{font:inherit;font-weight:700;color:#fffaf0;background:var(--clay);border:1px solid var(--clay);padding:10px 24px;min-height:48px;cursor:pointer;border-radius:3px}.outline{background:transparent;color:var(--clay)}button:hover{filter:brightness(.9);box-shadow:inset 0 0 0 1px currentColor}:focus-visible{outline:3px solid #24546a;outline-offset:4px}.note{font-size:.88rem;margin:16px 0 0}.facts{border-block:1px solid var(--line);padding:14px 0;gap:12%}.facts strong,li b{display:block;color:var(--clay)}aside{border-left:3px solid #ae8064;padding:2px 16px;margin:22px 0;background:#f3ecdf}h3{font-size:1.15rem;margin:8px 0}ul{padding:0;list-style:none}li{padding:12px 0;border-top:1px solid var(--line)}li div{display:flex;align-items:center;justify-content:space-between;gap:12px}footer{justify-content:flex-start;align-items:baseline;gap:20px;padding:20px 0 30px;font-size:.85rem}
+@media(max-width:650px){main{width:92%}.hero{grid-template-columns:1fr;padding:22px 0;position:relative}.print{position:absolute;right:0;top:24px;width:26%;height:76px}.temple{width:82%}.roof{height:12px}.colonnade{height:25px}.beam,.steps{height:5px}.wide{display:none}h1{font-size:clamp(1.9rem,7.7vw,3rem)}.hero p:not(.kicker){max-width:34em}.actions{flex-wrap:wrap}.actions button{flex:1;min-width:95px;padding-inline:14px}li div,footer{display:block}footer strong{display:block;margin-bottom:4px}}
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  margin-top: 18px;
+}
+
+.role-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  border-color: var(--line);
+  background: #f5ecdc;
+  text-align: center;
+}
+
+.role-option:hover {
+  border-color: var(--clay);
+  background: #efe2cd;
+  filter: none;
+}
+
+.role-option img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px 2px 0 0;
+}
+
+.role-option span {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  padding: 10px 8px;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .role-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,466 @@
+.site-header {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 12px;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.exhibit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--clay);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.museum-entrance,
+.museum-lobby {
+  margin-block: clamp(14px, 3vw, 28px);
+}
+
+.museum-entrance {
+  display: grid;
+  align-items: end;
+  min-height: clamp(470px, 72vh, 710px);
+  color: #fff6e5;
+  background-color: #413025;
+  background-image: linear-gradient(0deg, #1d140ef5, #1d140eaa 30%, transparent 74%), url("./museum-entrance.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.museum-entrance-copy {
+  padding: clamp(24px, 5vw, 60px);
+}
+
+.museum-entrance h1 {
+  font-size: clamp(2.45rem, 6.3vw, 5rem);
+  margin: 0 0 22px;
+}
+
+.museum-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  padding: 8px 18px;
+  background: #fff3db;
+  color: #442922;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.museum-entry-link:hover {
+  background: #eed5b0;
+}
+
+.museum-entrance :focus-visible,
+.museum-lobby :focus-visible {
+  outline-color: #ffe2a4;
+}
+
+.museum-lobby {
+  padding: clamp(20px, 5vw, 54px);
+  color: #fff6e5;
+  background: radial-gradient(ellipse at 50% 0%, #654c38, #2b231d 78%);
+}
+
+.museum-lobby .kicker {
+  margin-top: clamp(24px, 5vw, 48px);
+  color: #f1c991;
+}
+
+.museum-lobby h1 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+}
+
+.museum-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #fff6e5;
+  text-underline-offset: .2em;
+}
+
+.museum-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 4vw, 40px);
+  margin-top: clamp(22px, 4vw, 44px);
+}
+
+.museum-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(200px, 29vw, 320px);
+  padding: clamp(16px, 3vw, 32px);
+  color: #fff6e5;
+  border: 7px double #ad8c67;
+  border-radius: 42% 42% 2px 2px / 32% 32% 2px 2px;
+  background: linear-gradient(0deg, #23180ff5, #23180f10 95%), radial-gradient(ellipse at 50% 10%, #9a734d, #3a2a20 65%);
+  box-shadow: inset 0 0 35px #21170fac;
+  text-decoration: none;
+}
+
+.museum-door + .museum-door {
+  background: linear-gradient(0deg, #23180ff5, #23180f10 95%), radial-gradient(ellipse at 50% 10%, #b28761, #44322b 65%);
+}
+
+.museum-door:hover {
+  border-color: #f1c991;
+}
+
+.museum-door strong {
+  font-family: Batang, "AppleMyungjo", serif;
+  font-size: clamp(1.2rem, 3vw, 2.05rem);
+  line-height: 1.35;
+}
+
+.museum-door span {
+  margin-top: 6px;
+  color: #f1d8b8;
+}
+
+.museum-door .museum-door-arrow {
+  font-size: 1.4rem;
+}
+
+.culture-hero {
+  padding-block: clamp(16px, 3vw, 32px);
+}
+
+.culture-hero h1 {
+  max-width: 100%;
+  font-size: clamp(2.1rem, 5.5vw, 4rem);
+}
+
+.exhibit-room {
+  margin-bottom: 24px;
+}
+
+.exhibit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  background: #ebe1d1;
+  border: 1px solid var(--line);
+}
+
+.exhibit-tabs button,
+.column-options button,
+.technique-options button {
+  background: transparent;
+  color: var(--clay);
+  padding-inline: 8px;
+}
+
+.exhibit-tabs button {
+  border-color: transparent;
+}
+
+.exhibit-tabs button[aria-selected="true"],
+.technique-options button[aria-pressed="true"] {
+  background: var(--clay);
+  color: #fffaf0;
+}
+
+.exhibit-content {
+  margin-top: 20px;
+}
+
+.exhibit-heading,
+.author-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+}
+
+.exhibit-heading h3,
+.exhibit-heading h4,
+.author-heading h4 {
+  margin: 0;
+}
+
+.exhibit-heading span,
+.author-heading span,
+.diagram-note {
+  color: #645b4f;
+  font-size: .85rem;
+}
+
+.author-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.author-card {
+  padding: 15px;
+  background: #f5ecdc;
+  border: 1px solid var(--line);
+}
+
+.author-heading h4 {
+  font-family: Batang, "AppleMyungjo", serif;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.author-heading {
+  margin-bottom: 12px;
+}
+
+.author-context {
+  margin: -5px 0 12px;
+  color: #645b4f;
+  font-size: .9rem;
+}
+
+.work-card {
+  background: #fffaf0;
+  border-top: 1px solid var(--line);
+}
+
+.work-card summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 32px 8px 8px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--clay);
+  font-weight: 700;
+}
+
+.work-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.work-card summary::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+
+.work-card[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.work-card summary:hover {
+  text-decoration: underline;
+}
+
+.work-card small {
+  display: block;
+  padding-inline-start: 8px;
+  font-weight: 400;
+}
+
+.work-card > p {
+  margin: 0;
+  padding: 0 12px 13px;
+  font-size: .93rem;
+}
+
+.work-parts {
+  margin: 0;
+  padding: 0 12px 8px 32px;
+  font-size: .9rem;
+}
+
+.work-parts li {
+  padding-block: 6px;
+}
+
+.work-parts p {
+  margin: .25em 0;
+}
+
+.column-options,
+.statue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.5vw, 14px);
+  margin-top: 16px;
+}
+
+.column-options button,
+.statue-grid figure,
+.pottery-display {
+  background: #efe2cd;
+  border: 1px solid var(--line);
+}
+
+.column-options button {
+  display: grid;
+  justify-items: center;
+  padding: 8px 4px;
+  line-height: 1.35;
+}
+
+.column-options button[aria-pressed="true"] {
+  background: #f6e6d5;
+  border-color: var(--clay);
+  box-shadow: inset 0 -4px var(--clay);
+}
+
+.column-drawing {
+  display: block;
+  width: min(100%, 152px);
+  margin-bottom: 6px;
+}
+
+.diagram-note {
+  margin: 7px 0 0;
+  text-align: center;
+}
+
+.exhibit-detail {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--clay);
+  background: #f4ebdd;
+}
+
+.exhibit-detail p:last-child {
+  margin-bottom: 0;
+}
+
+.context-note {
+  color: #645b4f;
+  font-size: .9rem;
+}
+
+.pottery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 35px);
+  margin-top: 16px;
+}
+
+.pottery-display,
+.statue-grid figure {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  margin: 0;
+  padding: 10px 5px;
+  text-align: center;
+}
+
+.pottery-drawing {
+  display: block;
+  width: min(100%, 225px);
+}
+
+.technique-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.statue-drawing {
+  width: min(100%, 104px);
+  display: block;
+}
+
+.statue-grid strong,
+.statue-grid small {
+  display: block;
+  line-height: 1.45;
+}
+
+.statue-grid strong {
+  margin-top: 5px;
+}
+
+.statue-grid small {
+  margin-top: 3px;
+  font-size: .8rem;
+}
+
+.weight-toggle {
+  margin-top: 14px;
+}
+
+.weight-toggle[aria-pressed="true"] {
+  background: var(--clay);
+  color: #fffaf0;
+}
+
+.mobile-break {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .museum-doors {
+    grid-template-columns: 1fr;
+  }
+
+  .museum-door {
+    min-height: 170px;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav a {
+    padding-inline: 7px;
+  }
+
+  .pottery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pottery-drawing {
+    width: min(100%, 180px);
+  }
+
+  .column-options span,
+  .statue-grid strong {
+    font-size: .85rem;
+  }
+
+  .mobile-break {
+    display: initial;
+  }
+}
